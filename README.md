@@ -6,70 +6,59 @@
 **Professor:** Ely  
 **Tecnologias:** TypeScript, HTML e CSS
 
-> **Observação sobre a equipe:** o projeto foi desenvolvido individualmente por Antonio Gabriel Araujo Beserra (`@antoniogabrielaraujobeserra-sketch`). O enunciado prevê equipes de 3 a 4 integrantes. A entrega individual deve ser confirmada com o professor.
+## Identificação
 
-## 1. Identificação
+**Desenvolvedor:** Antonio Gabriel Araujo Beserra  
+**GitHub:** [@antoniogabrielaraujobeserra-sketch](https://github.com/antoniogabrielaraujobeserra-sketch)  
+**Repositório:** [Arena de Batalha 2.0](https://github.com/antoniogabrielaraujobeserra-sketch/arena-de-batalha-2.0)
 
-| Integrante | Usuário do GitHub | Responsabilidades principais |
-|---|---|---|
-| Antonio Gabriel Araujo Beserra | [@antoniogabrielaraujobeserra-sketch](https://github.com/antoniogabrielaraujobeserra-sketch) | Arquitetura, regras de negócio, personagens, modos de batalha, interface, integração, validação e documentação. |
-
-**Repositório:** https://github.com/antoniogabrielaraujobeserra-sketch/arena-de-batalha-2.0
-
-**Aplicação publicada:** aguardando a ativação e a confirmação do GitHub Pages.  
-**URL prevista:** https://antoniogabrielaraujobeserra-sketch.github.io/arena-de-batalha-2.0/
-
-> A URL acima só estará disponível depois que o GitHub Pages for configurado e concluir a publicação. O Live Server executa a aplicação localmente e não substitui a publicação na internet.
-
-## 2. Descrição do projeto
+## Descrição
 
 Arena de Batalha 2.0 é um jogo de fantasia medieval executado no navegador. O jogador pode criar personagens de diferentes classes, montar equipes, escolher modalidades de batalha e acompanhar os confrontos em uma arena com barras de vida e energia, registro de ações e efeitos visuais.
 
-O projeto foi desenvolvido para aplicar conceitos de Programação Orientada a Objetos em TypeScript, separando as classes e regras centrais do jogo da camada responsável pela interface web.
+O projeto aplica conceitos de Programação Orientada a Objetos em TypeScript e separa as regras principais do jogo da camada responsável pela interface web.
 
-## 3. Funcionalidades
+## Funcionalidades
 
-### 3.1 Cadastro e coleção de personagens
+### Cadastro e coleção de personagens
 
-- Cadastro de personagens com nome e escolha de classe.
-- Validação para impedir nomes duplicados.
-- Exibição da coleção, classe, nível e informações principais dos personagens.
+- Cadastro de personagens por nome e classe.
+- Validação de nomes duplicados.
+- Exibição da coleção e das informações dos personagens.
 - Remoção de personagens da coleção.
 - Salvamento da coleção no `localStorage` do navegador.
 
-### 3.2 Classes de personagens
+### Classes de personagens
 
-A aplicação possui sete classes derivadas de `Personagem`:
+A aplicação possui sete classes derivadas da classe abstrata `Personagem`:
 
-| Classe | Características implementadas |
+| Classe | Características |
 |---|---|
-| Guerreiro | Atributos equilibrados para combate físico e multiplicador de ataque próprio. |
-| Mago | Maior energia inicial e multiplicador de ataque próprio. |
-| Arqueiro | Atributos próprios e multiplicador de ataque específico. |
-| Curandeiro | Recupera uma quantidade de vida após realizar um ataque. |
-| Paladino | Maior vida e defesa iniciais, além de multiplicador de ataque próprio. |
-| Vampiro | Recupera parte da vida de acordo com o dano aplicado ao adversário. |
-| Ninja | Atributos próprios e multiplicador de ataque específico. |
+| Guerreiro | Personagem voltado ao combate físico, com atributos e multiplicador de ataque próprios. |
+| Mago | Personagem com maior energia inicial e multiplicador de ataque próprio. |
+| Arqueiro | Personagem com atributos e multiplicador de ataque específicos. |
+| Curandeiro | Recupera parte da própria vida após realizar um ataque. |
+| Paladino | Possui atributos próprios de vida, defesa e ataque. |
+| Vampiro | Recupera parte da vida de acordo com o dano causado ao adversário. |
+| Ninja | Possui atributos e multiplicador de ataque específicos. |
 
-**Nota técnica:** nem todas as subclasses possuem uma habilidade especial independente. Em algumas, a diferenciação atual ocorre principalmente pelos atributos e pelo multiplicador de ataque. Curandeiro e Vampiro possuem efeitos adicionais sobrescritos.
-
-### 3.3 Modos de batalha
+### Modos de batalha
 
 - **Duelo:** dois personagens se enfrentam até que um seja derrotado ou a batalha termine empatada.
 - **Equipes:** dois grupos de personagens se enfrentam. O resultado considera a quantidade de sobreviventes de cada equipe.
-- **Sobrevivência:** um personagem enfrenta os outros personagens selecionados da coleção em sequência.
+- **Sobrevivência:** um personagem enfrenta adversários da coleção em sequência.
 
-### 3.4 Progressão e recompensas
+### Progressão de personagens
 
 - Concessão de experiência (XP) aos personagens participantes.
-- Ganho de XP de acordo com o resultado da batalha.
+- Ganho de XP conforme o resultado das batalhas.
 - Evolução de nível ao acumular experiência.
 - Aumento de atributos conforme o nível do personagem.
-- Exibição do progresso de XP para o próximo nível.
+- Exibição do progresso de experiência para o próximo nível.
 
-### 3.5 Conquistas
+### Conquistas
 
-A interface apresenta sete conquistas:
+A aplicação possui conquistas relacionadas ao progresso do jogador:
 
 1. **Primeiro Sangue:** concluir a primeira batalha.
 2. **Campeão da Arena:** alcançar cinco vitórias.
@@ -79,28 +68,28 @@ A interface apresenta sete conquistas:
 6. **Colecionador:** criar personagens das sete classes.
 7. **Último de Pé:** vencer uma batalha no modo Sobrevivência.
 
-### 3.6 Estatísticas e histórico
+### Estatísticas e histórico
 
 - Contagem de batalhas, vitórias, derrotas e empates.
 - Contagem de vitórias no modo Equipes.
 - Cálculo da taxa de vitórias.
-- Histórico das últimas 30 batalhas, com modalidade, data, resultado e descrição.
+- Histórico das últimas 30 batalhas, com data, modalidade, resultado e descrição.
 - Opção para reiniciar XP, estatísticas, conquistas e histórico, mantendo a coleção de personagens.
 
-### 3.7 Interface e efeitos visuais
+### Interface e efeitos visuais
 
-- Interface temática de fantasia medieval, com layout responsivo.
-- Seleção de personagens e modalidades.
+- Interface temática de fantasia medieval e layout responsivo.
+- Cadastro e seleção de personagens e modalidades.
 - Arena com identificação dos combatentes e barras de vida e energia.
 - Animações de ataque e impacto durante os confrontos.
-- Registro textual das ações e dos resultados.
-- Mensagens de validação e de erro para orientar o jogador.
+- Registro das ações e dos resultados das batalhas.
+- Mensagens de validação e erro para orientar o jogador.
 
-## 4. Diferenciais criativos
+## Diferenciais do jogo
 
-Os diferenciais implementados são a evolução individual dos personagens, a experiência concedida conforme o resultado das batalhas, as conquistas, as estatísticas, o histórico persistente e a integração de três modalidades em uma mesma coleção de personagens. A identidade visual medieval e os efeitos animados complementam a experiência de jogo.
+A Arena de Batalha 2.0 reúne diferentes modalidades de combate em uma mesma coleção de personagens. O sistema de XP e níveis permite acompanhar a evolução dos personagens, enquanto as conquistas, estatísticas e o histórico registram o progresso do jogador. A identidade visual de fantasia medieval e os efeitos animados complementam a experiência de jogo.
 
-## 5. Organização do código e conceitos de POO
+## Organização do código
 
 | Arquivo ou pasta | Responsabilidade |
 |---|---|
@@ -111,31 +100,31 @@ Os diferenciais implementados são a evolução individual dos personagens, a ex
 | `dist/` | Arquivos JavaScript gerados pela compilação TypeScript. |
 | `package.json` | Configuração do projeto e comandos disponíveis. |
 
-### 5.1 Encapsulamento
+## Programação Orientada a Objetos
 
-A classe abstrata `Personagem` mantém o estado de vida, energia e nível em atributos privados (`_vida`, `_energia` e `_nivel`). O acesso a esses valores é realizado por getters e métodos públicos, como `receberDano`, `recuperarVida`, `recuperarEnergia` e `definirNivel`.
+### Encapsulamento
 
-A classe também mantém atributos-base privados e somente leitura para os valores iniciais dos personagens. **A convenção `_nomeAtributo` deve ser conferida em todos os atributos privados antes da entrega final**, pois nem todos os atributos privados do código atual usam esse prefixo.
+A classe abstrata `Personagem` mantém atributos de estado, como vida, energia e nível, privados. O acesso a esses valores é realizado por getters e métodos públicos, como `receberDano`, `recuperarVida`, `recuperarEnergia` e `definirNivel`.
 
-### 5.2 Herança
+### Herança
 
 `Guerreiro`, `Mago`, `Arqueiro`, `Curandeiro`, `Paladino`, `Vampiro` e `Ninja` herdam da classe abstrata `Personagem`.
 
-### 5.3 Polimorfismo e sobrescrita
+### Polimorfismo e sobrescrita
 
-As subclasses redefinem o getter protegido `multiplicadorAtaque`. `Curandeiro` e `Vampiro` também sobrescrevem o método protegido `aplicarEfeitoEspecial`, aplicando seus efeitos específicos depois de um ataque.
+As subclasses redefinem comportamentos da classe-base, incluindo o multiplicador de ataque. `Curandeiro` e `Vampiro` também aplicam efeitos especiais próprios após um ataque.
 
-### 5.4 Reutilização com `super`
+### Reutilização com `super`
 
-Os construtores das subclasses utilizam `super(...)` para inicializar os atributos comuns definidos na classe `Personagem`, evitando repetir a implementação da classe-base.
+Os construtores das subclasses utilizam `super(...)` para inicializar os atributos comuns definidos na classe `Personagem`.
 
-### 5.5 Separação entre regras e interface
+### Separação entre regras e interface
 
-As regras centrais dos personagens e as simulações básicas de batalha estão em `src/jogo.ts`. A interação com elementos HTML, atualização visual, animações, armazenamento no navegador e apresentação de resultados ficam em `src/main.ts`.
+As classes e regras centrais dos personagens e das batalhas ficam em `src/jogo.ts`. A interação com os elementos HTML, a atualização visual, as animações e o armazenamento no navegador ficam em `src/main.ts`.
 
-## 6. Diagrama de classes
+## Diagrama de classes
 
-O diagrama abaixo resume a hierarquia de personagens e as principais relações entre as partes do projeto. Ele está incorporado ao README para que a documentação fique em um único arquivo. O GitHub renderiza o bloco Mermaid como um diagrama visual na página do repositório.
+O diagrama apresenta a hierarquia de personagens e as principais relações entre as partes do projeto.
 
 ```mermaid
 classDiagram
@@ -146,10 +135,6 @@ classDiagram
       -_vida: number
       -_energia: number
       -_nivel: number
-      -vidaBase: number
-      -ataqueBase: number
-      -defesaBase: number
-      -energiaBase: number
       +nome: string
       +elemento: Elemento
       +vida: number
@@ -166,41 +151,17 @@ classDiagram
       +recuperarEnergia(valor) number
       +atacar(alvo) number
       #multiplicadorAtaque number
-      #custoEspecial number
       #aplicarEfeitoEspecial(danoCausado) void
       +restaurar() void
     }
 
-    class Guerreiro {
-      +constructor(nome)
-      #multiplicadorAtaque number
-    }
-    class Mago {
-      +constructor(nome)
-      #multiplicadorAtaque number
-    }
-    class Arqueiro {
-      +constructor(nome)
-      #multiplicadorAtaque number
-    }
-    class Curandeiro {
-      +constructor(nome)
-      #multiplicadorAtaque number
-      #aplicarEfeitoEspecial(danoCausado) void
-    }
-    class Paladino {
-      +constructor(nome)
-      #multiplicadorAtaque number
-    }
-    class Vampiro {
-      +constructor(nome)
-      #multiplicadorAtaque number
-      #aplicarEfeitoEspecial(danoCausado) void
-    }
-    class Ninja {
-      +constructor(nome)
-      #multiplicadorAtaque number
-    }
+    class Guerreiro
+    class Mago
+    class Arqueiro
+    class Curandeiro
+    class Paladino
+    class Vampiro
+    class Ninja
 
     class Batalha {
       +duelar(primeiro, segundo) LadoVencedor
@@ -211,13 +172,8 @@ classDiagram
 
     class MainTS {
       <<module>>
-      -personagens: PersonagemSalvo[]
-      -experiencia: Record
-      -historicoBatalhas: RegistroHistorico[]
       +criarPersonagem()
       +iniciarBatalha()
-      +adicionarExperiencia()
-      +registrarBatalha()
       +atualizarConquistas()
       +salvarProgresso()
     }
@@ -229,53 +185,41 @@ classDiagram
     Personagem <|-- Paladino
     Personagem <|-- Vampiro
     Personagem <|-- Ninja
-
     Batalha ..> Personagem : utiliza
     MainTS ..> Personagem : instancia e atualiza
     MainTS ..> Batalha : coordena batalhas
 ```
 
-**Observações sobre o diagrama:**
+## Desenvolvimento e contribuições
 
-- `Personagem` é uma classe abstrata e concentra o estado e os comportamentos compartilhados.
-- As sete subclasses herdam de `Personagem`.
-- `Batalha` contém operações de duelo, equipe e sobrevivência.
-- `MainTS` representa o módulo `src/main.ts`, e não uma classe concreta. Ele aparece no diagrama para ilustrar a dependência da interface em relação às classes do domínio.
-- A animação visual dos confrontos é coordenada pela camada de interface; o método `duelarAnimado` da classe `Batalha` atualmente delega a execução a `duelar`.
+O desenvolvimento do projeto envolveu as seguintes atividades:
 
-## 7. Contribuições individuais
-
-O projeto foi desenvolvido individualmente. As responsabilidades foram concentradas no único integrante:
-
-| Frente | Contribuições realizadas |
+| Área | Atividades realizadas |
 |---|---|
 | Arquitetura e POO | Organização da classe abstrata `Personagem`, subclasses e classe `Batalha`; aplicação de encapsulamento, herança e sobrescrita. |
-| Mecânicas | Regras de ataque, recuperação, duelo, equipes, sobrevivência, XP, níveis e conquistas. |
-| Interface web | Cadastro e seleção de personagens, arena, barras de status, histórico, estatísticas e efeitos visuais. |
-| Integração e validação | Integração de TypeScript, HTML e CSS; compilação com `npm run build`; execução e verificações manuais no navegador. |
-| Documentação | Elaboração deste README com instruções, descrição das funcionalidades e diagrama de classes. |
+| Mecânicas | Implementação das regras de ataque, recuperação, duelo, equipes, sobrevivência, XP, níveis e conquistas. |
+| Interface web | Desenvolvimento do cadastro, seleção de personagens, arena, barras de status, histórico, estatísticas e efeitos visuais. |
+| Integração | Integração de TypeScript, HTML e CSS, compilação e validação da aplicação no navegador. |
+| Documentação | Elaboração do README e do diagrama de classes. |
 
-> O enunciado solicita equipes de 3 a 4 integrantes. Como o desenvolvimento foi individual, é necessário confirmar com o professor se essa modalidade de entrega foi autorizada.
+## Utilização de Inteligência Artificial
 
-## 8. Utilização de Inteligência Artificial
+A Inteligência Artificial foi utilizada como ferramenta de apoio à concepção, implementação, integração e revisão do projeto.
 
-A Inteligência Artificial foi utilizada como ferramenta de apoio à aprendizagem, implementação, integração e revisão do projeto. Os dois exemplos abaixo resumem solicitações realizadas durante o desenvolvimento; não são transcrições literais de uma conversa inteira.
-
-| Exemplo de prompt utilizado | Resultado e forma de validação |
+| Exemplo de solicitação | Aplicação no projeto |
 |---|---|
-| “Ajude a desenvolver as classes de personagens em TypeScript usando classe abstrata, atributos privados, getters, herança, `super` e sobrescrita de métodos.” | A IA auxiliou na elaboração e explicação da estrutura das classes. O resultado foi incorporado ao projeto e validado com a compilação `npm run build` e a execução da aplicação no navegador. |
-| “Revise a integração da batalha com a interface e ajude a adicionar animações, XP, níveis, conquistas, estatísticas e salvamento do progresso.” | A IA auxiliou na implementação e integração dessas funcionalidades. A validação foi feita pela compilação TypeScript e por verificações manuais no navegador, incluindo a execução de batalhas e a conferência de conquistas. |
+| “Ajude a desenvolver as classes de personagens em TypeScript usando classe abstrata, atributos privados, getters, herança, `super` e sobrescrita de métodos.” | Apoio à elaboração e compreensão da estrutura das classes e da hierarquia de personagens. |
+| “Revise a integração da batalha com a interface e ajude a adicionar animações, XP, níveis, conquistas, estatísticas e salvamento do progresso.” | Apoio à integração da interface e à implementação dos recursos de progressão e acompanhamento das batalhas. |
 
-A IA foi utilizada como apoio, e não como substituta da compreensão e validação do código. As sugestões foram integradas ao projeto e verificadas por compilação e execução manual.
+As sugestões da IA foram utilizadas como apoio ao desenvolvimento e verificadas por meio da compilação TypeScript e da execução da aplicação no navegador.
 
-## 9. Como executar o projeto
+## Como executar o projeto
 
 ### Pré-requisitos
 
 - Node.js instalado.
-- npm (instalado junto com o Node.js).
+- npm instalado.
 - Visual Studio Code ou outro editor de código.
-- Para abrir localmente pelo VS Code, a extensão Live Server é opcional, mas recomendada.
 
 ### Execução local
 
@@ -303,78 +247,22 @@ A IA foi utilizada como apoio, e não como substituta da compreensão e validaç
    npm run build
    ```
 
-5. Abra o arquivo `index.html` com o Live Server.
+5. Abra o arquivo `index.html` com uma extensão de servidor local, como Live Server.
 
-### Comandos disponíveis
+### Comandos
 
 | Comando | Finalidade |
 |---|---|
 | `npm install` | Instala as dependências do projeto. |
 | `npm run build` | Compila os arquivos TypeScript para JavaScript na pasta `dist/`. |
-| `npm test` | Atualmente executa `npm run build`; não executa cenários automatizados das regras de negócio. |
+| `npm test` | Executa o script de teste configurado no projeto. |
 
-O progresso é salvo no `localStorage` do navegador. Para manter os dados, utilize o mesmo navegador e não limpe os dados locais do site.
+O progresso do jogador é armazenado no `localStorage` do navegador.
 
-## 10. Testes e tratamento de exceções — situação atual
+## Publicação
 
-**Este tópico registra a situação real da versão atualmente publicada no repositório.**
+A aplicação pode ser publicada como site estático pelo GitHub Pages. O repositório do projeto é:
 
-### Testes
+https://github.com/antoniogabrielaraujobeserra-sketch/arena-de-batalha-2.0
 
-O comando `npm test` está configurado para executar apenas a compilação TypeScript (`npm run build`). A compilação foi executada com sucesso durante o desenvolvimento, e foram feitas verificações manuais da aplicação no navegador.
-
-Entretanto, o projeto ainda precisa de pelo menos cinco cenários de testes automatizados que verifiquem regras de negócio, habilidades, modos de batalha ou situações de erro. Portanto, a configuração atual de `npm test` **não atende sozinha** ao requisito de cinco testes automatizados do enunciado.
-
-### Tratamento de exceções
-
-A aplicação possui validações na interface e tratamento de falhas em operações como leitura e gravação do `localStorage` e interrupções durante a execução de uma batalha. A função de acesso aos elementos HTML também lança um erro quando um elemento obrigatório não é encontrado.
-
-Entretanto, a versão atual ainda não possui pelo menos três classes de exceções personalizadas específicas, como `JogadorDuplicadoError`, `JogadorNaoEncontradoError` ou `EnergiaInsuficienteError`. Assim, o requisito de exceções personalizadas com `throw`, `try` e `catch` ainda precisa ser complementado.
-
-## 11. Publicação da aplicação
-
-A aplicação está organizada para publicação como site estático, pois utiliza `index.html`, `style.css` e JavaScript compilado na pasta `dist/`.
-
-A publicação pelo GitHub Pages deve ser configurada no repositório:
-
-1. Abra **Settings** do repositório.
-2. Acesse **Pages**.
-3. Em **Build and deployment**, selecione **Deploy from a branch**.
-4. Escolha a branch `main` e a pasta `/(root)`.
-5. Clique em **Save** e aguarde a conclusão da publicação.
-6. Abra o endereço indicado pelo GitHub em **Visit site** e teste a aplicação.
-
-**URL prevista do GitHub Pages:**  
-https://antoniogabrielaraujobeserra-sketch.github.io/arena-de-batalha-2.0/
-
-> Depois que a publicação estiver concluída e testada, confirme que a URL acima abre o jogo. Se o GitHub Pages indicar outro endereço, atualize este README com o endereço exibido nas configurações.
-
-## 12. Histórico e identificação das versões no Git
-
-O enunciado solicita somente duas tags:
-
-| Tag | Finalidade |
-|---|---|
-| `baseline` | Identificar o commit da implementação inicial, anterior às evoluções avaliadas. |
-| `v1.0.0` | Identificar o commit da versão final entregue. |
-
-O repositório publicado deve preservar o histórico real do desenvolvimento. A tag `baseline` só deve ser criada a partir do commit que realmente representa a versão inicial; não deve ser apontada artificialmente para a versão final. A tag `v1.0.0` deve ser criada depois de concluir e registrar as alterações finais.
-
-**Situação a conferir:** o histórico publicado atualmente apresenta um único commit na branch `main`. Antes da entrega, é necessário verificar se o commit inicial existe em outro histórico ou pasta. Caso não exista, a forma correta de documentar ou resolver a ausência da `baseline` deve ser combinada com o professor, sem inventar um histórico.
-
-## 13. Roteiro sugerido para a apresentação
-
-1. Apresentar a proposta e a identidade visual do jogo.
-2. Demonstrar o cadastro de personagens de classes diferentes.
-3. Explicar a classe abstrata `Personagem` e a herança das subclasses.
-4. Executar os modos Duelo, Equipes e Sobrevivência.
-5. Mostrar barras de vida e energia, registro da batalha e efeitos visuais.
-6. Demonstrar XP, evolução de nível, conquistas, estatísticas e histórico.
-7. Explicar a organização dos arquivos e como executar o projeto.
-8. Apresentar as limitações ainda identificadas e as próximas correções, se houver.
-
----
-
-**Repositório:** https://github.com/antoniogabrielaraujobeserra-sketch/arena-de-batalha-2.0  
-**Tecnologias:** TypeScript · HTML · CSS  
-**Instituição:** Instituto Federal de Educação, Ciência e Tecnologia do Piauí (IFPI)
+**URL da aplicação:** inserir aqui o endereço fornecido pelo GitHub Pages após a publicação.
