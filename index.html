@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100e16">
+  <meta name="description" content="Arena de Batalha — crie campeões, dispute duelos e evolua seus personagens.">
+  <title>Arena de Batalha 2.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="dist/main.js"></script>
+</head>
+<body>
+  <div class="fundo-brilhos" aria-hidden="true"></div>
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <div class="simbolo-cabecalho" aria-hidden="true">⚔</div>
+      <p class="sobretitulo">Crônicas dos Campeões</p>
+      <h1>ARENA DE BATALHA</h1>
+      <p class="subtitulo">Forje seu legado. Treine seus campeões. Conquiste a arena.</p>
+      <a class="link-arena" href="#criar">Entrar na arena <span>↓</span></a>
+    </div>
+  </header>
+
+  <main class="conteudo-principal">
+    <section class="painel introducao">
+      <div class="introducao-selo">✦ A Lenda Começa Aqui ✦</div>
+      <h2>Bem-vindo, comandante.</h2>
+      <p>Monte sua coleção de heróis, desafie outros combatentes, conquiste experiência e transforme seus personagens em lendas.</p>
+      <div class="introducao-detalhes">
+        <span>⚔ Duelo</span><span>🛡 Batalhas em equipe</span><span>♜ Sobrevivência</span><span>🏆 Evolução</span>
+      </div>
+    </section>
+
+    <section class="painel" id="criar">
+      <div class="titulo-secao"><span class="numero-secao">01</span><div><p class="sobretitulo-secao">Monte seu grupo</p><h2>Forjar personagem</h2></div></div>
+      <div class="formulario formulario-criacao">
+        <label class="campo" for="nome-personagem"><span>Nome do campeão</span><input id="nome-personagem" type="text" maxlength="24" placeholder="Ex.: Arthon" autocomplete="off"></label>
+        <label class="campo" for="tipo-personagem"><span>Classe</span><select id="tipo-personagem"><option value="Guerreiro">⚔️ Guerreiro</option><option value="Mago">🧙 Mago</option><option value="Arqueiro">🏹 Arqueiro</option><option value="Curandeiro">✨ Curandeiro</option><option value="Paladino">🛡️ Paladino</option><option value="Vampiro">🧛 Vampiro</option><option value="Ninja">🥷 Ninja</option></select></label>
+        <button id="criar-personagem" class="botao botao-principal" type="button">＋ Criar campeão</button>
+      </div>
+      <p id="mensagem" class="mensagem" role="status" aria-live="polite">Prepare seus campeões para a batalha.</p>
+    </section>
+
+    <section class="painel">
+      <div class="titulo-secao"><span class="numero-secao">02</span><div><p class="sobretitulo-secao">Sua coleção</p><h2>Personagens</h2></div><span class="titulo-icone">♜</span></div>
+      <p class="texto-apoio">Cada vitória concede XP. Ao acumular experiência, seus personagens sobem de nível e ficam mais fortes.</p>
+      <div id="lista-personagens" class="lista-personagens"><p class="texto-vazio">Carregando coleção...</p></div>
+    </section>
+
+    <section class="painel">
+      <div class="titulo-secao"><span class="numero-secao">03</span><div><p class="sobretitulo-secao">Escolha seu desafio</p><h2>Preparar batalha</h2></div></div>
+      <div class="formulario formulario-batalha">
+        <label class="campo" for="modo-batalha"><span>Modo de batalha</span><select id="modo-batalha"><option value="duelo">⚔️ Duelo</option><option value="equipes">🛡️ Batalha em equipes</option><option value="sobrevivencia">♜ Sobrevivência</option></select></label>
+        <label class="campo" for="personagem-a"><span>Seu campeão</span><select id="personagem-a"><option value="">Crie personagens primeiro</option></select><small>No modo Sobrevivência, seu campeão enfrenta os demais personagens da coleção.</small></label>
+        <label class="campo" for="personagem-b"><span>Adversário</span><select id="personagem-b"><option value="">Selecione um adversário</option></select></label>
+      </div>
+      <div id="painel-equipes" class="painel-equipes" hidden>
+        <div class="campo"><label for="equipe-a">Equipe A — seu time</label><select id="equipe-a" multiple size="5"></select><small>Use Ctrl (Windows) ou Command (Mac) para selecionar mais de um personagem.</small></div>
+        <div class="campo"><label for="equipe-b">Equipe B — adversários</label><select id="equipe-b" multiple size="5"></select><small>Escolha personagens diferentes dos integrantes da Equipe A.</small></div>
+      </div>
+      <div class="acoes-batalha"><button id="iniciar-batalha" class="botao botao-batalha" type="button">⚔ Iniciar batalha</button></div>
+    </section>
+
+    <section class="painel painel-arena">
+      <div class="titulo-secao"><span class="numero-secao">04</span><div><p class="sobretitulo-secao">O confronto</p><h2>Campo de batalha</h2></div></div>
+      <div id="arena-batalha" class="arena-batalha">
+        <div class="arena-topo"><span>✦ ARENA REAL ✦</span><span>⚔</span><span>✦ ARENA REAL ✦</span></div>
+        <div class="arena-combatentes">
+          <article id="combatente-a" class="combatente">
+            <p class="rotulo-combatente">PRIMEIRO COMBATENTE</p><div id="sprite-combatente-a" class="personagem-visual">🛡️</div>
+            <h3 id="nome-combatente-a" class="nome-combatente">Aguardando seleção...</h3>
+            <div class="status-combatente"><div class="barra-info"><span>VIDA</span><strong id="vida-texto-a">-- / --</strong></div><div class="barra-vida"><span id="vida-barra-a" class="vida-preenchimento"></span></div><div class="barra-info"><span>ENERGIA</span><strong id="energia-texto-a">-- / --</strong></div><div class="barra-energia"><span id="energia-barra-a" class="energia-preenchimento"></span></div></div>
+          </article>
+          <div class="centro-arena"><div class="versus">VS</div><div class="ornamento-versus">✦</div></div>
+          <article id="combatente-b" class="combatente">
+            <p class="rotulo-combatente">SEGUNDO COMBATENTE</p><div id="sprite-combatente-b" class="personagem-visual">🧙</div>
+            <h3 id="nome-combatente-b" class="nome-combatente">Aguardando seleção...</h3>
+            <div class="status-combatente"><div class="barra-info"><span>VIDA</span><strong id="vida-texto-b">-- / --</strong></div><div class="barra-vida"><span id="vida-barra-b" class="vida-preenchimento"></span></div><div class="barra-info"><span>ENERGIA</span><strong id="energia-texto-b">-- / --</strong></div><div class="barra-energia"><span id="energia-barra-b" class="energia-preenchimento"></span></div></div>
+          </article>
+        </div>
+        <p id="status-arena" class="status-arena" role="status">Aguardando seleção...</p>
+        <div class="chao-arena" aria-hidden="true"><span>✧</span><span>✦</span><span>✧</span></div>
+      </div>
+    </section>
+
+    <section class="painel">
+      <div class="titulo-secao"><span class="numero-secao">05</span><div><p class="sobretitulo-secao">Relato do combate</p><h2>Registro de batalha</h2></div></div>
+      <div id="registro-batalha" class="registro-batalha" aria-live="polite"><p class="texto-vazio">Os acontecimentos da próxima batalha aparecerão aqui.</p></div>
+    </section>
+
+    <section class="painel">
+      <div class="titulo-secao"><span class="numero-secao">06</span><div><p class="sobretitulo-secao">Sua trajetória</p><h2>Estatísticas do campeão</h2></div></div>
+      <div class="grade-estatisticas">
+        <article class="estatistica"><span class="estatistica-icone">⚔</span><strong id="total-batalhas">0</strong><span>Batalhas</span></article>
+        <article class="estatistica"><span class="estatistica-icone">🏆</span><strong id="total-vitorias">0</strong><span>Vitórias</span></article>
+        <article class="estatistica"><span class="estatistica-icone">🛡</span><strong id="total-derrotas">0</strong><span>Derrotas</span></article>
+        <article class="estatistica"><span class="estatistica-icone">⚖</span><strong id="total-empates">0</strong><span>Empates</span></article>
+        <article class="estatistica"><span class="estatistica-icone">♜</span><strong id="total-vitorias-equipes">0</strong><span>Vitórias em equipes</span></article>
+        <article class="estatistica"><span class="estatistica-icone">✦</span><strong id="taxa-vitorias">0%</strong><span>Taxa de vitórias</span></article>
+      </div>
+      <p class="nota-estatisticas">As vitórias e derrotas consideram o primeiro combatente ou a Equipe A como seu lado. Empates não contam como vitórias.</p>
+    </section>
+
+    <section class="painel">
+      <div class="titulo-secao"><span class="numero-secao">07</span><div><p class="sobretitulo-secao">Marcos da jornada</p><h2>Conquistas</h2></div></div>
+      <div class="conquistas">
+        <article id="conquista-primeiro-sangue" class="conquista bloqueada"><span class="icone-conquista">⚔</span><div><h3>Primeiro Sangue</h3><p>Conclua sua primeira batalha.</p><span class="status-conquista">Bloqueada</span></div></article>
+        <article id="conquista-campeao" class="conquista bloqueada"><span class="icone-conquista">🏆</span><div><h3>Campeão da Arena</h3><p>Conquiste cinco vitórias.</p><span class="status-conquista">Bloqueada</span></div></article>
+        <article id="conquista-equipes" class="conquista bloqueada"><span class="icone-conquista">🛡</span><div><h3>Mestre das Equipes</h3><p>Vença uma batalha no modo Equipes.</p><span class="status-conquista">Bloqueada</span></div></article>
+        <article id="conquista-lenda" class="conquista bloqueada"><span class="icone-conquista">👑</span><div><h3>Lenda Viva</h3><p>Conquiste dez vitórias.</p><span class="status-conquista">Bloqueada</span></div></article>
+        <article id="conquista-evolucao" class="conquista bloqueada"><span class="icone-conquista">✨</span><div><h3>Evolução Constante</h3><p>Leve um personagem ao nível 5.</p><span class="status-conquista">Bloqueada</span></div></article>
+        <article id="conquista-colecionador" class="conquista bloqueada"><span class="icone-conquista">♜</span><div><h3>Colecionador</h3><p>Crie um personagem de cada uma das sete classes.</p><span class="status-conquista">Bloqueada</span></div></article>
+        <article id="conquista-sobrevivente" class="conquista bloqueada"><span class="icone-conquista">🔥</span><div><h3>Último de Pé</h3><p>Vença uma batalha no modo Sobrevivência.</p><span class="status-conquista">Bloqueada</span></div></article>
+      </div>
+    </section>
+
+    <section class="painel">
+      <div class="titulo-secao"><span class="numero-secao">08</span><div><p class="sobretitulo-secao">Memórias da arena</p><h2>Histórico do campeão</h2></div></div>
+      <div id="historico-campeao" class="historico-campeao"><p class="texto-vazio">Seu histórico aparecerá aqui após a primeira batalha.</p></div>
+    </section>
+
+    <section class="painel painel-controle-progresso">
+      <div><p class="sobretitulo-secao">Controle da jornada</p><h2>Recomeçar progresso</h2><p>Apaga estatísticas, experiência, conquistas e histórico. Sua coleção de personagens será mantida.</p></div>
+      <button id="reiniciar-progresso" class="botao botao-perigo" type="button">Reiniciar progresso</button>
+    </section>
+  </main>
+
+  <footer class="rodape"><span>⚔</span><p>ARENA DE BATALHA 2.0</p><small>Que sua próxima vitória se torne uma lenda.</small></footer>
+</body>
+</html>
