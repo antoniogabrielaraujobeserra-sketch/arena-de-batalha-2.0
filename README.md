@@ -8,7 +8,7 @@
 
 ## Identificação
 
-**Desenvolvedor:** Antonio Gabriel de Araujo Beserra  
+**Desenvolvedor:** Antonio Gabriel Araujo Beserra  
 **GitHub:** [@antoniogabrielaraujobeserra-sketch](https://github.com/antoniogabrielaraujobeserra-sketch)  
 **Repositório:** [Arena de Batalha 2.0](https://github.com/antoniogabrielaraujobeserra-sketch/arena-de-batalha-2.0)
 
@@ -124,71 +124,174 @@ As classes e regras centrais dos personagens e das batalhas ficam em `src/jogo.t
 
 ## Diagrama de classes
 
-O diagrama apresenta a hierarquia de personagens e as principais relações entre as partes do projeto.
+O diagrama representa as classes do núcleo do jogo (`src/jogo.ts`) e as interfaces e tipos usados para armazenar os dados da aplicação (`src/main.ts`).
 
 ```mermaid
 classDiagram
     direction TB
 
-    class Personagem {
-      <<abstract>>
-      -_vida: number
-      -_energia: number
-      -_nivel: number
-      +nome: string
-      +elemento: Elemento
-      +vida: number
-      +energia: number
-      +nivel: number
-      +vidaMaxima: number
-      +energiaMaxima: number
-      +ataque: number
-      +defesa: number
-      +estaVivo: boolean
-      +definirNivel(nivel) void
-      +receberDano(dano) number
-      +recuperarVida(valor) number
-      +recuperarEnergia(valor) number
-      +atacar(alvo) number
-      #multiplicadorAtaque number
-      #aplicarEfeitoEspecial(danoCausado) void
-      +restaurar() void
+    namespace DominioDoJogo {
+        class Personagem {
+            <<abstract>>
+            -_vida: number
+            -_energia: number
+            -_nivel: number
+            -vidaBase: number
+            -ataqueBase: number
+            -defesaBase: number
+            -energiaBase: number
+            +nome: string
+            +elemento: Elemento
+            +vida: number
+            +energia: number
+            +nivel: number
+            +vidaMaxima: number
+            +energiaMaxima: number
+            +ataque: number
+            +defesa: number
+            +estaVivo: boolean
+            #multiplicadorAtaque() number
+            #custoEspecial() number
+            #Personagem(nome, vidaBase, ataqueBase, defesaBase, energiaBase, elemento)
+            +definirNivel(nivel: number) void
+            +receberDano(dano: number) number
+            +recuperarVida(valor: number) number
+            +recuperarEnergia(valor: number) number
+            +atacar(alvo: Personagem) number
+            #aplicarEfeitoEspecial(danoCausado: number) void
+            +restaurar() void
+        }
+
+        class Guerreiro {
+            +Guerreiro(nome: string)
+            #multiplicadorAtaque() number
+        }
+        class Mago {
+            +Mago(nome: string)
+            #multiplicadorAtaque() number
+        }
+        class Arqueiro {
+            +Arqueiro(nome: string)
+            #multiplicadorAtaque() number
+        }
+        class Curandeiro {
+            +Curandeiro(nome: string)
+            #multiplicadorAtaque() number
+            #aplicarEfeitoEspecial(danoCausado: number) void
+        }
+        class Paladino {
+            +Paladino(nome: string)
+            #multiplicadorAtaque() number
+        }
+        class Vampiro {
+            +Vampiro(nome: string)
+            #multiplicadorAtaque() number
+            #aplicarEfeitoEspecial(danoCausado: number) void
+        }
+        class Ninja {
+            +Ninja(nome: string)
+            #multiplicadorAtaque() number
+        }
+        class Batalha {
+            +duelar(primeiro: Personagem, segundo: Personagem) LadoVencedor
+            +duelarAnimado(primeiro: Personagem, segundo: Personagem) LadoVencedor
+            +batalharEmEquipes(equipeA: Personagem[], equipeB: Personagem[]) object
+            +sobreviver(personagem: Personagem, adversarios: Personagem[]) boolean
+        }
+        class Elemento {
+            <<type>>
+            Fogo
+            Natureza
+            Gelo
+            Raio
+        }
+        class TipoPersonagem {
+            <<type>>
+            Guerreiro
+            Mago
+            Arqueiro
+            Curandeiro
+            Paladino
+            Vampiro
+            Ninja
+        }
+        class LadoVencedor {
+            <<type>>
+            A
+            B
+            Empate
+        }
     }
 
-    class Guerreiro
-    class Mago
-    class Arqueiro
-    class Curandeiro
-    class Paladino
-    class Vampiro
-    class Ninja
-
-    class Batalha {
-      +duelar(primeiro, segundo) LadoVencedor
-      +duelarAnimado(primeiro, segundo) LadoVencedor
-      +batalharEmEquipes(equipeA, equipeB) ResultadoEquipes
-      +sobreviver(personagem, adversarios) boolean
+    namespace DadosDaAplicacao {
+        class PersonagemSalvo {
+            <<interface>>
+            +nome: string
+            +tipo: TipoPersonagem
+        }
+        class RegistroHistorico {
+            <<interface>>
+            +data: string
+            +modo: string
+            +resultado: Resultado
+            +descricao: string
+        }
+        class ProgressoSalvo {
+            <<interface>>
+            +batalhasConcluidas: number
+            +vitorias: number
+            +derrotas: number
+            +empates: number
+            +vitoriasEquipes: number
+            +historico: RegistroHistorico[]
+            +experiencia: Record
+            +conquistas: string[]
+            +vitoriasSobrevivencia: number
+        }
+        class ModoBatalha {
+            <<type>>
+            duelo
+            equipes
+            sobrevivencia
+        }
+        class Resultado {
+            <<type>>
+            Vitoria
+            Derrota
+            Empate
+        }
     }
 
-    class MainTS {
-      <<module>>
-      +criarPersonagem()
-      +iniciarBatalha()
-      +atualizarConquistas()
-      +salvarProgresso()
-    }
+    Personagem <|-- Guerreiro : heranca
+    Personagem <|-- Mago : heranca
+    Personagem <|-- Arqueiro : heranca
+    Personagem <|-- Curandeiro : heranca
+    Personagem <|-- Paladino : heranca
+    Personagem <|-- Vampiro : heranca
+    Personagem <|-- Ninja : heranca
 
-    Personagem <|-- Guerreiro
-    Personagem <|-- Mago
-    Personagem <|-- Arqueiro
-    Personagem <|-- Curandeiro
-    Personagem <|-- Paladino
-    Personagem <|-- Vampiro
-    Personagem <|-- Ninja
+    Personagem --> Elemento : possui
     Batalha ..> Personagem : utiliza
-    MainTS ..> Personagem : instancia e atualiza
-    MainTS ..> Batalha : coordena batalhas
+    Batalha ..> LadoVencedor : retorna
+
+    PersonagemSalvo --> TipoPersonagem : identifica tipo
+    PersonagemSalvo ..> Personagem : instancia via fabrica
+    ProgressoSalvo *-- RegistroHistorico : armazena
+    RegistroHistorico --> Resultado : registra
+
+    note for Personagem "Os getters vida, energia, nivel, vidaMaxima, energiaMaxima, ataque e defesa expõem os valores calculados. multiplicadorAtaque e custoEspecial são getters protegidos."
+    note for Batalha "batalharEmEquipes retorna um objeto com vencedor, sobreviventesA e sobreviventesB."
+    note for Curandeiro "Após atacar, recupera 7 pontos de vida."
+    note for Vampiro "Após atacar, recupera 12 por cento do dano causado."
 ```
+
+### Como interpretar o diagrama
+
+- `Personagem` concentra os atributos compartilhados: vida, energia, nível e atributos-base de combate. Os campos internos são privados; `nome` e `elemento` são públicos e somente leitura.
+- As sete classes concretas herdam esses atributos. Elas não declaram novos atributos de instância no código atual: configuram valores próprios no construtor por meio de `super()` e sobrescrevem o getter protegido `multiplicadorAtaque`.
+- `Curandeiro` e `Vampiro` também sobrescrevem `aplicarEfeitoEspecial`: o Curandeiro recupera uma quantidade fixa de vida, enquanto o Vampiro recupera vida proporcional ao dano causado.
+- `Batalha` utiliza objetos `Personagem` para executar duelo, duelo animado, equipes e sobrevivência. Ela não mantém uma lista permanente de personagens.
+- `PersonagemSalvo`, `RegistroHistorico` e `ProgressoSalvo` são interfaces de dados usadas pela aplicação, não classes instanciadas com `new`. O arquivo `main.ts` é um módulo de funções e estado, não uma classe `Main`.
 
 ## Desenvolvimento e contribuições
 
@@ -265,4 +368,4 @@ A aplicação pode ser publicada como site estático pelo GitHub Pages. O reposi
 
 https://github.com/antoniogabrielaraujobeserra-sketch/arena-de-batalha-2.0
 
-[**URL da aplicação:** inserir aqui o endereço fornecido pelo GitHub Pages após a publicação.](https://antoniogabrielaraujobeserra-sketch.github.io/arena-de-batalha-2.0/)
+**URL da aplicação:** https://antoniogabrielaraujobeserra-sketch.github.io/arena-de-batalha-2.0/
