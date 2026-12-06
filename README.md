@@ -8,7 +8,7 @@
 
 ## Identificação
 
-**Desenvolvedor:** Antonio Gabriel Araujo Beserra  
+**Desenvolvedor:** Antonio Gabriel de Araujo Beserra  
 **GitHub:** [@antoniogabrielaraujobeserra-sketch](https://github.com/antoniogabrielaraujobeserra-sketch)  
 **Repositório:** [Arena de Batalha 2.0](https://github.com/antoniogabrielaraujobeserra-sketch/arena-de-batalha-2.0)
 
@@ -265,4 +265,4 @@ A aplicação pode ser publicada como site estático pelo GitHub Pages. O reposi
 
 https://github.com/antoniogabrielaraujobeserra-sketch/arena-de-batalha-2.0
 
-**URL da aplicação:** inserir aqui o endereço fornecido pelo GitHub Pages após a publicação.
+[**URL da aplicação:** inserir aqui o endereço fornecido pelo GitHub Pages após a publicação.](https://antoniogabrielaraujobeserra-sketch.github.io/arena-de-batalha-2.0/)
