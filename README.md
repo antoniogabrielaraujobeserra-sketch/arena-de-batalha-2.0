@@ -57,6 +57,17 @@ A aplicação possui sete classes derivadas da classe abstrata `Personagem`:
 - Animações de ataque, impacto e dano.
 - Mensagens de validação e de erro.
 
+## Diferenciais criativos
+
+A identidade do jogo combina fantasia medieval com habilidades específicas para cada classe, fazendo com que os personagens tenham comportamentos diferentes durante os confrontos. Além das modalidades de batalha, o projeto incorpora um sistema de progressão e recursos que mantêm o avanço do jogador entre as partidas:
+
+- **Habilidades próprias das classes:** golpe crítico do Arqueiro, cura do Curandeiro, resistência do Paladino, recuperação de vida do Vampiro e esquiva do Ninja.
+- **Evolução dos personagens:** as batalhas concedem experiência (XP), permitindo subir de nível e melhorar atributos.
+- **Conquistas:** objetivos alcançados durante a progressão são registrados no jogo.
+- **Histórico e estatísticas:** o jogador pode acompanhar resultados, vitórias, derrotas, empates e as últimas 30 batalhas.
+- **Persistência:** personagens e progresso são salvos no `localStorage` do navegador.
+- **Apresentação dos combates:** animações de ataque, impacto e dano acompanham as ações na arena.
+
 ## Programação Orientada a Objetos
 
 ### Encapsulamento
@@ -129,6 +140,7 @@ O comando `npm test` compila o TypeScript e executa os cenários automatizados.
 ```mermaid
 classDiagram
     direction TB
+
     class Personagem {
         <<abstract>>
         -_vida: number
@@ -160,6 +172,7 @@ classDiagram
         #aplicarEfeitoEspecial(dano) void
         +restaurar() void
     }
+
     class Guerreiro {
         +Guerreiro(nome)
         #multiplicadorAtaque: number
@@ -193,18 +206,21 @@ classDiagram
         #multiplicadorAtaque: number
         +receberDano(dano) number
     }
+
     class Batalha {
         +duelar(primeiro, segundo) LadoVencedor
         +duelarAnimado(primeiro, segundo) LadoVencedor
-        +batalharEmEquipes(equipeA, equipeB) ResultadoEquipes
+        +batalharEmEquipes(equipeA, equipeB) Object
         +sobreviver(personagem, adversarios) boolean
         -validarEquipes(equipeA, equipeB) void
     }
+
     class PersonagemDuplicadoError
     class PersonagemNaoEncontradoError
     class PersonagemDerrotadoError
     class EnergiaInsuficienteError
     class BatalhaInvalidaError
+
     class Validacoes {
         <<module>>
         +validarNomeUnico(nome, registros) void
@@ -214,7 +230,6 @@ classDiagram
         <<interface>>
         +nome: string
     }
-    class Error
     class Elemento {
         <<type>>
         Fogo
@@ -228,6 +243,8 @@ classDiagram
         B
         Empate
     }
+    class Error
+
     Personagem <|-- Guerreiro
     Personagem <|-- Mago
     Personagem <|-- Arqueiro
@@ -251,6 +268,8 @@ classDiagram
     Error <|-- EnergiaInsuficienteError
     Error <|-- BatalhaInvalidaError
 ```
+
+O método `batalharEmEquipes` retorna um objeto anônimo com três propriedades: `vencedor` (`LadoVencedor`), `sobreviventesA` (`number`) e `sobreviventesB` (`number`). O retorno foi representado como `Object` no diagrama porque o código não declara uma classe ou um tipo nomeado `ResultadoEquipes`.
 
 ## Desenvolvimento e contribuições
 
