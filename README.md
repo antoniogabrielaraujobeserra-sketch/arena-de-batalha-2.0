@@ -10,362 +10,289 @@
 
 **Desenvolvedor:** Antonio Gabriel Araujo Beserra  
 **GitHub:** [@antoniogabrielaraujobeserra-sketch](https://github.com/antoniogabrielaraujobeserra-sketch)  
-**Repositório:** [Arena de Batalha 2.0](https://github.com/antoniogabrielaraujobeserra-sketch/arena-de-batalha-2.0)
+**Repositório:** [arena-de-batalha-2.0](https://github.com/antoniogabrielaraujobeserra-sketch/arena-de-batalha-2.0)
 
 ## Descrição
 
-Arena de Batalha 2.0 é um jogo de fantasia medieval executado no navegador. O jogador pode criar personagens de diferentes classes, montar equipes, escolher modalidades de batalha e acompanhar os confrontos em uma arena com barras de vida e energia, registro de ações e efeitos visuais.
+Arena de Batalha 2.0 é um jogo de fantasia medieval executado no navegador. O jogador pode criar personagens de diferentes classes, formar equipes, escolher modalidades de batalha e acompanhar os confrontos em uma arena com barras de vida e energia, registro de ações e efeitos visuais.
 
-O projeto aplica conceitos de Programação Orientada a Objetos em TypeScript e separa as regras principais do jogo da camada responsável pela interface web.
+O projeto utiliza Programação Orientada a Objetos em TypeScript e separa as regras de negócio da interface web.
 
 ## Funcionalidades
 
-### Cadastro e coleção de personagens
-
-- Cadastro de personagens por nome e classe.
-- Validação de nomes duplicados.
-- Exibição da coleção e das informações dos personagens.
-- Remoção de personagens da coleção.
-- Salvamento da coleção no `localStorage` do navegador.
-
-### Classes de personagens
+### Personagens
 
 A aplicação possui sete classes derivadas da classe abstrata `Personagem`:
 
-| Classe | Características |
+| Personagem | Habilidade ou característica |
 |---|---|
-| Guerreiro | Personagem voltado ao combate físico, com atributos e multiplicador de ataque próprios. |
-| Mago | Personagem com maior energia inicial e multiplicador de ataque próprio. |
-| Arqueiro | Personagem com atributos e multiplicador de ataque específicos. |
-| Curandeiro | Recupera parte da própria vida após realizar um ataque. |
-| Paladino | Possui atributos próprios de vida, defesa e ataque. |
-| Vampiro | Recupera parte da vida de acordo com o dano causado ao adversário. |
-| Ninja | Possui atributos e multiplicador de ataque específicos. |
+| Guerreiro | Ataque físico fortalecido. |
+| Mago | Alto poder de ataque e reserva de energia. |
+| Arqueiro | Chance de 25% de aplicar um golpe crítico. |
+| Curandeiro | Pode gastar 20 pontos de energia para recuperar até 25 pontos de vida de um aliado; também recupera 7 pontos após atacar. |
+| Paladino | Recebe 25% menos dano dos ataques. |
+| Vampiro | Recupera 12% do dano efetivamente causado. |
+| Ninja | Possui 20% de chance de esquivar de um ataque recebido. |
 
 ### Modos de batalha
 
-- **Duelo:** dois personagens se enfrentam até que um seja derrotado ou a batalha termine empatada.
-- **Equipes:** dois grupos de personagens se enfrentam. O resultado considera a quantidade de sobreviventes de cada equipe.
-- **Sobrevivência:** um personagem enfrenta adversários da coleção em sequência.
+- **Duelo:** dois personagens batalham até um deles ser derrotado ou o combate terminar empatado.
+- **Equipes:** dois grupos se enfrentam; o resultado considera a quantidade de sobreviventes.
+- **Sobrevivência:** um personagem enfrenta os adversários da coleção em sequência.
 
-### Progressão de personagens
+### Progressão e persistência
 
-- Concessão de experiência (XP) aos personagens participantes.
-- Ganho de XP conforme o resultado das batalhas.
-- Evolução de nível ao acumular experiência.
-- Aumento de atributos conforme o nível do personagem.
-- Exibição do progresso de experiência para o próximo nível.
+- Ganho de experiência (XP) após as batalhas.
+- Evolução de nível e aumento dos atributos.
+- Conquistas por objetivos alcançados.
+- Estatísticas de vitórias, derrotas, empates e batalhas concluídas.
+- Histórico das últimas 30 batalhas.
+- Salvamento da coleção e do progresso no `localStorage` do navegador.
 
-### Conquistas
+### Interface
 
-A aplicação possui conquistas relacionadas ao progresso do jogador:
-
-1. **Primeiro Sangue:** concluir a primeira batalha.
-2. **Campeão da Arena:** alcançar cinco vitórias.
-3. **Mestre das Equipes:** vencer uma batalha no modo Equipes.
-4. **Lenda Viva:** alcançar dez vitórias.
-5. **Evolução Constante:** levar um personagem ao nível 5.
-6. **Colecionador:** criar personagens das sete classes.
-7. **Último de Pé:** vencer uma batalha no modo Sobrevivência.
-
-### Estatísticas e histórico
-
-- Contagem de batalhas, vitórias, derrotas e empates.
-- Contagem de vitórias no modo Equipes.
-- Cálculo da taxa de vitórias.
-- Histórico das últimas 30 batalhas, com data, modalidade, resultado e descrição.
-- Opção para reiniciar XP, estatísticas, conquistas e histórico, mantendo a coleção de personagens.
-
-### Interface e efeitos visuais
-
-- Interface temática de fantasia medieval e layout responsivo.
-- Cadastro e seleção de personagens e modalidades.
-- Arena com identificação dos combatentes e barras de vida e energia.
-- Animações de ataque e impacto durante os confrontos.
-- Registro das ações e dos resultados das batalhas.
-- Mensagens de validação e erro para orientar o jogador.
-
-## Diferenciais do jogo
-
-A Arena de Batalha 2.0 reúne diferentes modalidades de combate em uma mesma coleção de personagens. O sistema de XP e níveis permite acompanhar a evolução dos personagens, enquanto as conquistas, estatísticas e o histórico registram o progresso do jogador. A identidade visual de fantasia medieval e os efeitos animados complementam a experiência de jogo.
-
-## Organização do código
-
-| Arquivo ou pasta | Responsabilidade |
-|---|---|
-| `src/jogo.ts` | Tipos, classe abstrata `Personagem`, subclasses e classe `Batalha`. |
-| `src/main.ts` | Integração com o HTML, cadastro, seleção, execução visual das batalhas, XP, conquistas, estatísticas e persistência. |
-| `index.html` | Estrutura da interface web. |
-| `style.css` | Identidade visual, layout responsivo e animações. |
-| `dist/` | Arquivos JavaScript gerados pela compilação TypeScript. |
-| `package.json` | Configuração do projeto e comandos disponíveis. |
+- Cadastro, seleção e remoção de personagens.
+- Visualização dos atributos, níveis e progresso de XP.
+- Arena com barras de vida e energia.
+- Animações de ataque, impacto e dano.
+- Mensagens de validação e de erro.
 
 ## Programação Orientada a Objetos
 
 ### Encapsulamento
 
-A classe abstrata `Personagem` mantém atributos de estado, como vida, energia e nível, privados. O acesso a esses valores é realizado por getters e métodos públicos, como `receberDano`, `recuperarVida`, `recuperarEnergia` e `definirNivel`.
+A classe `Personagem` mantém os atributos internos privados seguindo o padrão `_nomeAtributo`, como `_vida`, `_energia`, `_nivel`, `_vidaBase`, `_ataqueBase`, `_defesaBase` e `_energiaBase`. Getters públicos permitem consultar os valores e métodos controlados alteram o estado.
 
-### Herança
+### Herança e reutilização com `super`
 
-`Guerreiro`, `Mago`, `Arqueiro`, `Curandeiro`, `Paladino`, `Vampiro` e `Ninja` herdam da classe abstrata `Personagem`.
+`Guerreiro`, `Mago`, `Arqueiro`, `Curandeiro`, `Paladino`, `Vampiro` e `Ninja` herdam de `Personagem`. Os construtores das subclasses usam `super(...)` para inicializar os atributos compartilhados.
 
 ### Polimorfismo e sobrescrita
 
-As subclasses redefinem comportamentos da classe-base, incluindo o multiplicador de ataque. `Curandeiro` e `Vampiro` também aplicam efeitos especiais próprios após um ataque.
-
-### Reutilização com `super`
-
-Os construtores das subclasses utilizam `super(...)` para inicializar os atributos comuns definidos na classe `Personagem`.
+As subclasses sobrescrevem comportamentos como o multiplicador de ataque e, quando necessário, o recebimento de dano ou os efeitos especiais. Assim, cada classe mantém regras próprias sem duplicar a lógica central de combate.
 
 ### Separação entre regras e interface
 
-As classes e regras centrais dos personagens e das batalhas ficam em `src/jogo.ts`. A interação com os elementos HTML, a atualização visual, as animações e o armazenamento no navegador ficam em `src/main.ts`.
+- `src/jogo.ts`: classes de domínio, personagens e regras de batalha.
+- `src/erros.ts`: exceções personalizadas do domínio.
+- `src/validacoes.ts`: validações reutilizáveis para cadastro e busca de personagens.
+- `src/main.ts`: integração com HTML, atualização visual, animações e persistência.
+
+## Tratamento de exceções
+
+O projeto define exceções específicas para situações inválidas:
+
+| Exceção | Situação tratada |
+|---|---|
+| `PersonagemDuplicadoError` | Tentativa de cadastrar um nome já existente. |
+| `PersonagemNaoEncontradoError` | Busca por personagem que não está na coleção. |
+| `PersonagemDerrotadoError` | Tentativa de um personagem derrotado realizar uma ação de combate. |
+| `EnergiaInsuficienteError` | Uso de habilidade especial sem energia suficiente. |
+| `BatalhaInvalidaError` | Seleção ou configuração inválida de uma batalha. |
+
+As exceções são lançadas com `throw` nas regras e validações. A interface utiliza `try/catch` para apresentar mensagens compreensíveis ao jogador.
+
+## Testes automatizados
+
+Os testes utilizam o test runner nativo do Node.js, sem dependência de framework externo. Os 18 cenários cobrem:
+
+1. Criação das sete classes e atributos iniciais.
+2. Aplicação de dano em um ataque.
+3. Limite máximo de recuperação de vida.
+4. Habilidade de cura do Curandeiro.
+5. Recuperação de vida do Vampiro.
+6. Redução de dano do Paladino.
+7. Bloqueio de ataque por personagem derrotado.
+8. Exceção por energia insuficiente.
+9. Rejeição de duelo de um personagem contra si mesmo.
+10. Validação de equipes vazias ou com personagens repetidos.
+11. Bloqueio de nomes duplicados.
+12. Exceção ao buscar personagem inexistente.
+13. Resultado válido do duelo e restauração dos combatentes.
+14. Contagem de sobreviventes no modo Equipes.
+15. Resultado do modo Sobrevivência.
+16. Cura de um aliado pelo Curandeiro com consumo de energia.
+17. Golpe crítico do Arqueiro quando a chance é ativada.
+18. Esquiva do Ninja quando a chance é ativada.
+
+Para executar os testes:
+
+```bash
+npm install
+npm test
+```
+
+O comando `npm test` compila o TypeScript e executa os cenários automatizados.
 
 ## Diagrama de classes
-
-O diagrama representa as classes do núcleo do jogo (`src/jogo.ts`) e as interfaces e tipos usados para armazenar os dados da aplicação (`src/main.ts`).
 
 ```mermaid
 classDiagram
     direction TB
-
-    namespace DominioDoJogo {
-        class Personagem {
-            <<abstract>>
-            -_vida: number
-            -_energia: number
-            -_nivel: number
-            -vidaBase: number
-            -ataqueBase: number
-            -defesaBase: number
-            -energiaBase: number
-            +nome: string
-            +elemento: Elemento
-            +vida: number
-            +energia: number
-            +nivel: number
-            +vidaMaxima: number
-            +energiaMaxima: number
-            +ataque: number
-            +defesa: number
-            +estaVivo: boolean
-            #multiplicadorAtaque() number
-            #custoEspecial() number
-            #Personagem(nome, vidaBase, ataqueBase, defesaBase, energiaBase, elemento)
-            +definirNivel(nivel: number) void
-            +receberDano(dano: number) number
-            +recuperarVida(valor: number) number
-            +recuperarEnergia(valor: number) number
-            +atacar(alvo: Personagem) number
-            #aplicarEfeitoEspecial(danoCausado: number) void
-            +restaurar() void
-        }
-
-        class Guerreiro {
-            +Guerreiro(nome: string)
-            #multiplicadorAtaque() number
-        }
-        class Mago {
-            +Mago(nome: string)
-            #multiplicadorAtaque() number
-        }
-        class Arqueiro {
-            +Arqueiro(nome: string)
-            #multiplicadorAtaque() number
-        }
-        class Curandeiro {
-            +Curandeiro(nome: string)
-            #multiplicadorAtaque() number
-            #aplicarEfeitoEspecial(danoCausado: number) void
-        }
-        class Paladino {
-            +Paladino(nome: string)
-            #multiplicadorAtaque() number
-        }
-        class Vampiro {
-            +Vampiro(nome: string)
-            #multiplicadorAtaque() number
-            #aplicarEfeitoEspecial(danoCausado: number) void
-        }
-        class Ninja {
-            +Ninja(nome: string)
-            #multiplicadorAtaque() number
-        }
-        class Batalha {
-            +duelar(primeiro: Personagem, segundo: Personagem) LadoVencedor
-            +duelarAnimado(primeiro: Personagem, segundo: Personagem) LadoVencedor
-            +batalharEmEquipes(equipeA: Personagem[], equipeB: Personagem[]) object
-            +sobreviver(personagem: Personagem, adversarios: Personagem[]) boolean
-        }
-        class Elemento {
-            <<type>>
-            Fogo
-            Natureza
-            Gelo
-            Raio
-        }
-        class TipoPersonagem {
-            <<type>>
-            Guerreiro
-            Mago
-            Arqueiro
-            Curandeiro
-            Paladino
-            Vampiro
-            Ninja
-        }
-        class LadoVencedor {
-            <<type>>
-            A
-            B
-            Empate
-        }
+    class Personagem {
+        <<abstract>>
+        -_vida: number
+        -_energia: number
+        -_nivel: number
+        -_vidaBase: number
+        -_ataqueBase: number
+        -_defesaBase: number
+        -_energiaBase: number
+        +nome: string
+        +elemento: Elemento
+        +vida: number
+        +energia: number
+        +nivel: number
+        +vidaMaxima: number
+        +energiaMaxima: number
+        +ataque: number
+        +defesa: number
+        +estaVivo: boolean
+        #multiplicadorAtaque: number
+        #custoEspecial: number
+        +definirNivel(nivel) void
+        +receberDano(dano) number
+        +recuperarVida(valor) number
+        +recuperarEnergia(valor) number
+        +atacar(alvo) number
+        +usarHabilidadeEspecial(alvo) number
+        #consumirEnergia(quantidade) void
+        #aplicarEfeitoEspecial(dano) void
+        +restaurar() void
     }
-
-    namespace DadosDaAplicacao {
-        class PersonagemSalvo {
-            <<interface>>
-            +nome: string
-            +tipo: TipoPersonagem
-        }
-        class RegistroHistorico {
-            <<interface>>
-            +data: string
-            +modo: string
-            +resultado: Resultado
-            +descricao: string
-        }
-        class ProgressoSalvo {
-            <<interface>>
-            +batalhasConcluidas: number
-            +vitorias: number
-            +derrotas: number
-            +empates: number
-            +vitoriasEquipes: number
-            +historico: RegistroHistorico[]
-            +experiencia: Record
-            +conquistas: string[]
-            +vitoriasSobrevivencia: number
-        }
-        class ModoBatalha {
-            <<type>>
-            duelo
-            equipes
-            sobrevivencia
-        }
-        class Resultado {
-            <<type>>
-            Vitoria
-            Derrota
-            Empate
-        }
+    class Guerreiro {
+        +Guerreiro(nome)
+        #multiplicadorAtaque: number
     }
-
-    Personagem <|-- Guerreiro : heranca
-    Personagem <|-- Mago : heranca
-    Personagem <|-- Arqueiro : heranca
-    Personagem <|-- Curandeiro : heranca
-    Personagem <|-- Paladino : heranca
-    Personagem <|-- Vampiro : heranca
-    Personagem <|-- Ninja : heranca
-
-    Personagem --> Elemento : possui
-    Batalha ..> Personagem : utiliza
-    Batalha ..> LadoVencedor : retorna
-
-    PersonagemSalvo --> TipoPersonagem : identifica tipo
-    PersonagemSalvo ..> Personagem : instancia via fabrica
-    ProgressoSalvo *-- RegistroHistorico : armazena
-    RegistroHistorico --> Resultado : registra
-
-    note for Personagem "Os getters vida, energia, nivel, vidaMaxima, energiaMaxima, ataque e defesa expõem os valores calculados. multiplicadorAtaque e custoEspecial são getters protegidos."
-    note for Batalha "batalharEmEquipes retorna um objeto com vencedor, sobreviventesA e sobreviventesB."
-    note for Curandeiro "Após atacar, recupera 7 pontos de vida."
-    note for Vampiro "Após atacar, recupera 12 por cento do dano causado."
+    class Mago {
+        +Mago(nome)
+        #multiplicadorAtaque: number
+    }
+    class Arqueiro {
+        +Arqueiro(nome)
+        #multiplicadorAtaque: number
+    }
+    class Curandeiro {
+        +Curandeiro(nome)
+        #multiplicadorAtaque: number
+        #aplicarEfeitoEspecial(dano) void
+        +curarAliado(aliado) number
+    }
+    class Paladino {
+        +Paladino(nome)
+        #multiplicadorAtaque: number
+        +receberDano(dano) number
+    }
+    class Vampiro {
+        +Vampiro(nome)
+        #multiplicadorAtaque: number
+        #aplicarEfeitoEspecial(dano) void
+    }
+    class Ninja {
+        +Ninja(nome)
+        #multiplicadorAtaque: number
+        +receberDano(dano) number
+    }
+    class Batalha {
+        +duelar(primeiro, segundo) LadoVencedor
+        +duelarAnimado(primeiro, segundo) LadoVencedor
+        +batalharEmEquipes(equipeA, equipeB) ResultadoEquipes
+        +sobreviver(personagem, adversarios) boolean
+        -validarEquipes(equipeA, equipeB) void
+    }
+    class PersonagemDuplicadoError
+    class PersonagemNaoEncontradoError
+    class PersonagemDerrotadoError
+    class EnergiaInsuficienteError
+    class BatalhaInvalidaError
+    class Validacoes {
+        <<module>>
+        +validarNomeUnico(nome, registros) void
+        +exigirRegistro(nome, registros) RegistroComNome
+    }
+    class RegistroComNome {
+        <<interface>>
+        +nome: string
+    }
+    class Error
+    class Elemento {
+        <<type>>
+        Fogo
+        Natureza
+        Gelo
+        Raio
+    }
+    class LadoVencedor {
+        <<type>>
+        A
+        B
+        Empate
+    }
+    Personagem <|-- Guerreiro
+    Personagem <|-- Mago
+    Personagem <|-- Arqueiro
+    Personagem <|-- Curandeiro
+    Personagem <|-- Paladino
+    Personagem <|-- Vampiro
+    Personagem <|-- Ninja
+    Personagem --> Elemento
+    Batalha ..> Personagem
+    Batalha ..> LadoVencedor
+    Validacoes ..> RegistroComNome
+    Validacoes ..> PersonagemDuplicadoError
+    Validacoes ..> PersonagemNaoEncontradoError
+    Personagem ..> PersonagemDerrotadoError
+    Personagem ..> EnergiaInsuficienteError
+    Personagem ..> BatalhaInvalidaError
+    Batalha ..> BatalhaInvalidaError
+    Error <|-- PersonagemDuplicadoError
+    Error <|-- PersonagemNaoEncontradoError
+    Error <|-- PersonagemDerrotadoError
+    Error <|-- EnergiaInsuficienteError
+    Error <|-- BatalhaInvalidaError
 ```
-
-### Como interpretar o diagrama
-
-- `Personagem` concentra os atributos compartilhados: vida, energia, nível e atributos-base de combate. Os campos internos são privados; `nome` e `elemento` são públicos e somente leitura.
-- As sete classes concretas herdam esses atributos. Elas não declaram novos atributos de instância no código atual: configuram valores próprios no construtor por meio de `super()` e sobrescrevem o getter protegido `multiplicadorAtaque`.
-- `Curandeiro` e `Vampiro` também sobrescrevem `aplicarEfeitoEspecial`: o Curandeiro recupera uma quantidade fixa de vida, enquanto o Vampiro recupera vida proporcional ao dano causado.
-- `Batalha` utiliza objetos `Personagem` para executar duelo, duelo animado, equipes e sobrevivência. Ela não mantém uma lista permanente de personagens.
-- `PersonagemSalvo`, `RegistroHistorico` e `ProgressoSalvo` são interfaces de dados usadas pela aplicação, não classes instanciadas com `new`. O arquivo `main.ts` é um módulo de funções e estado, não uma classe `Main`.
 
 ## Desenvolvimento e contribuições
 
-O desenvolvimento do projeto envolveu as seguintes atividades:
-
-| Área | Atividades realizadas |
-|---|---|
-| Arquitetura e POO | Organização da classe abstrata `Personagem`, subclasses e classe `Batalha`; aplicação de encapsulamento, herança e sobrescrita. |
-| Mecânicas | Implementação das regras de ataque, recuperação, duelo, equipes, sobrevivência, XP, níveis e conquistas. |
-| Interface web | Desenvolvimento do cadastro, seleção de personagens, arena, barras de status, histórico, estatísticas e efeitos visuais. |
-| Integração | Integração de TypeScript, HTML e CSS, compilação e validação da aplicação no navegador. |
-| Documentação | Elaboração do README e do diagrama de classes. |
+**Desenvolvedor:** Antonio Gabriel Araujo Beserra  
+**Responsabilidade:** desenvolvimento individual do projeto, incluindo arquitetura, mecânicas, interface, integração, documentação e testes.
 
 ## Utilização de Inteligência Artificial
 
-A Inteligência Artificial foi utilizada como ferramenta de apoio à concepção, implementação, integração e revisão do projeto.
+A IA foi utilizada como ferramenta de apoio à implementação, revisão e validação do projeto.
 
-| Exemplo de solicitação | Aplicação no projeto |
+| Exemplo de prompt | Resultado e validação |
 |---|---|
-| “Ajude a desenvolver as classes de personagens em TypeScript usando classe abstrata, atributos privados, getters, herança, `super` e sobrescrita de métodos.” | Apoio à elaboração e compreensão da estrutura das classes e da hierarquia de personagens. |
-| “Revise a integração da batalha com a interface e ajude a adicionar animações, XP, níveis, conquistas, estatísticas e salvamento do progresso.” | Apoio à integração da interface e à implementação dos recursos de progressão e acompanhamento das batalhas. |
+| “Revise a hierarquia de personagens TypeScript e ajuste o encapsulamento para usar atributos privados no padrão `_nomeAtributo`.” | A estrutura de `Personagem` foi revisada e compilada com TypeScript em modo estrito. |
+| “Crie cenários automatizados para regras de combate, habilidades especiais e exceções personalizadas.” | Foram preparados 18 cenários e executados com o test runner nativo do Node.js. |
 
-As sugestões da IA foram utilizadas como apoio ao desenvolvimento e verificadas por meio da compilação TypeScript e da execução da aplicação no navegador.
-
-## Como executar o projeto
+## Como executar
 
 ### Pré-requisitos
 
-- Node.js instalado.
-- npm instalado.
+- Node.js e npm instalados.
 - Visual Studio Code ou outro editor de código.
 
 ### Execução local
 
-1. Clone o repositório:
+```bash
+git clone https://github.com/antoniogabrielaraujobeserra-sketch/arena-de-batalha-2.0.git
+cd arena-de-batalha-2.0
+npm install
+npm run build
+```
 
-   ```bash
-   git clone https://github.com/antoniogabrielaraujobeserra-sketch/arena-de-batalha-2.0.git
-   ```
-
-2. Entre na pasta do projeto:
-
-   ```bash
-   cd arena-de-batalha-2.0
-   ```
-
-3. Instale as dependências:
-
-   ```bash
-   npm install
-   ```
-
-4. Compile o TypeScript:
-
-   ```bash
-   npm run build
-   ```
-
-5. Abra o arquivo `index.html` com uma extensão de servidor local, como Live Server.
+Depois, abra `index.html` com um servidor local, como a extensão Live Server do Visual Studio Code.
 
 ### Comandos
 
 | Comando | Finalidade |
 |---|---|
-| `npm install` | Instala as dependências do projeto. |
-| `npm run build` | Compila os arquivos TypeScript para JavaScript na pasta `dist/`. |
-| `npm test` | Executa o script de teste configurado no projeto. |
-
-O progresso do jogador é armazenado no `localStorage` do navegador.
+| `npm install` | Instala as dependências. |
+| `npm run build` | Compila TypeScript para JavaScript na pasta `dist/`. |
+| `npm test` | Compila o projeto e executa os 18 testes automatizados. |
 
 ## Publicação
 
-A aplicação pode ser publicada como site estático pelo GitHub Pages. O repositório do projeto é:
-
-https://github.com/antoniogabrielaraujobeserra-sketch/arena-de-batalha-2.0
-
-**URL da aplicação:** https://antoniogabrielaraujobeserra-sketch.github.io/arena-de-batalha-2.0/
+**Repositório:** https://github.com/antoniogabrielaraujobeserra-sketch/arena-de-batalha-2.0  
+**Aplicação:** https://antoniogabrielaraujobeserra-sketch.github.io/arena-de-batalha-2.0/

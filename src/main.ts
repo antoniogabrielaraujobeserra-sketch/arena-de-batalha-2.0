@@ -9,6 +9,8 @@ import {
   Ninja,
   TipoPersonagem
 } from "./jogo.js";
+import { BatalhaInvalidaError } from "./erros.js";
+import { exigirRegistro, validarNomeUnico } from "./validacoes.js";
 
 type ModoBatalha = "duelo" | "equipes" | "sobrevivencia";
 type Resultado = "Vitoria" | "Derrota" | "Empate";
@@ -199,6 +201,10 @@ function progressoDeNivel(nome: string): { atual: number; necessario: number; pe
   }
   const necessario = nivel * 100;
   return { atual: xpRestante, necessario, percentual: Math.min(100, (xpRestante / necessario) * 100) };
+}
+
+function obterInfoPersonagem(nome: string): PersonagemSalvo {
+  return exigirRegistro(nome, personagens);
 }
 
 function instanciarPersonagem(info: PersonagemSalvo): Personagem {
@@ -674,24 +680,15 @@ async function iniciarBatalha(): Promise<void> {
       const nomesA = Array.from(equipeASelect.selectedOptions).map((o) => o.value);
       const nomesB = Array.from(equipeBSelect.selectedOptions).map((o) => o.value);
       if (nomesA.length === 0 || nomesB.length === 0) {
-        mostrarMensagem("Selecione ao menos um personagem para cada equipe.", true);
-        return;
+        throw new BatalhaInvalidaError("Selecione ao menos um personagem para cada equipe.");
       }
       if (nomesA.some((nome) => nomesB.includes(nome))) {
-        mostrarMensagem("Um personagem não pode participar das duas equipes ao mesmo tempo.", true);
-        return;
+        throw new BatalhaInvalidaError("Um personagem não pode participar das duas equipes ao mesmo tempo.");
       }
-      const equipeA = nomesA
-        .map((nome) => personagens.find((p) => p.nome === nome))
-        .filter((p): p is PersonagemSalvo => Boolean(p))
-        .map(instanciarPersonagem);
-      const equipeB = nomesB
-        .map((nome) => personagens.find((p) => p.nome === nome))
-        .filter((p): p is PersonagemSalvo => Boolean(p))
-        .map(instanciarPersonagem);
+      const equipeA = nomesA.map((nome) => instanciarPersonagem(obterInfoPersonagem(nome)));
+      const equipeB = nomesB.map((nome) => instanciarPersonagem(obterInfoPersonagem(nome)));
       if (equipeA.length === 0 || equipeB.length === 0) {
-        mostrarMensagem("Não foi possível montar as equipes selecionadas.", true);
-        return;
+        throw new BatalhaInvalidaError("Não foi possível montar as equipes selecionadas.");
       }
       participantes = [...equipeA, ...equipeB];
       equipeAParaRegistrar = equipeA;
@@ -703,15 +700,10 @@ async function iniciarBatalha(): Promise<void> {
       resultado = await simularEquipes(equipeA, equipeB);
       descricao = `Equipe A (${nomesA.join(", ")}) × Equipe B (${nomesB.join(", ")})`;
     } else if (modo === "sobrevivencia") {
-      const escolhido = personagens.find((p) => p.nome === personagemASelect.value);
-      if (!escolhido) {
-        mostrarMensagem("Selecione seu personagem para a sobrevivência.", true);
-        return;
-      }
+      const escolhido = obterInfoPersonagem(personagemASelect.value);
       const adversariosInfo = personagens.filter((p) => p.nome !== escolhido.nome);
       if (adversariosInfo.length === 0) {
-        mostrarMensagem("Crie pelo menos mais um personagem para enfrentar no modo Sobrevivência.", true);
-        return;
+        throw new BatalhaInvalidaError("Crie pelo menos mais um personagem para enfrentar no modo Sobrevivência.");
       }
       const a = instanciarPersonagem(escolhido);
       const adversarios = adversariosInfo.map(instanciarPersonagem);
@@ -719,11 +711,10 @@ async function iniciarBatalha(): Promise<void> {
       resultado = await simularSobrevivencia(a, adversarios);
       descricao = `${a.nome} enfrentou ${adversarios.length} adversários`;
     } else {
-      const infoA = personagens.find((p) => p.nome === personagemASelect.value);
-      const infoB = personagens.find((p) => p.nome === personagemBSelect.value);
-      if (!infoA || !infoB || infoA.nome === infoB.nome) {
-        mostrarMensagem("Escolha dois personagens diferentes para o duelo.", true);
-        return;
+      const infoA = obterInfoPersonagem(personagemASelect.value);
+      const infoB = obterInfoPersonagem(personagemBSelect.value);
+      if (infoA.nome === infoB.nome) {
+        throw new BatalhaInvalidaError("Escolha dois personagens diferentes para o duelo.");
       }
       const a = instanciarPersonagem(infoA);
       const b = instanciarPersonagem(infoB);
@@ -742,7 +733,10 @@ async function iniciarBatalha(): Promise<void> {
     mostrarMensagem(textoResultado, resultado === "Derrota");
   } catch (erro) {
     console.error("Erro durante a batalha:", erro);
-    mostrarMensagem("Ocorreu um problema durante a batalha. Tente novamente.", true);
+    const mensagemErro = erro instanceof Error
+      ? erro.message
+      : "Ocorreu um problema durante a batalha. Tente novamente.";
+    mostrarMensagem(mensagemErro, true);
     statusArena.textContent = "A batalha foi interrompida.";
   } finally {
     batalhaEmAndamento = false;
@@ -795,8 +789,10 @@ criarButton.addEventListener("click", () => {
     nomeInput.focus();
     return;
   }
-  if (personagens.some((p) => p.nome.toLocaleLowerCase() === nome.toLocaleLowerCase())) {
-    mostrarMensagem("Já existe um personagem com esse nome. Escolha outro.", true);
+  try {
+    validarNomeUnico(nome, personagens);
+  } catch (erro) {
+    mostrarMensagem(erro instanceof Error ? erro.message : "Não foi possível validar o nome.", true);
     return;
   }
   if (!(tipo in fabricaPersonagem)) {
